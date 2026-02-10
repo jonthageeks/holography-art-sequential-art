@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="museum-void">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project Reader | HoloGallery</title>
+    <meta name="description" content="Experience sequential art with HoloGallery's beat-based reader">
+
+    <!-- Open Graph - will be updated dynamically -->
+    <meta property="og:title" content="HoloGallery Reader">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="HoloGallery">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Holographic Design System -->
+    <link rel="stylesheet" href="css/holo.css">
+
+    <style>
+        body {
+            overflow: hidden;
+        }
+
+        /* Loading state */
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--holo-bg-deep);
+            z-index: 2000;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--holo-border);
+            border-top-color: var(--holo-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            margin-top: 1rem;
+            color: var(--holo-text-muted);
+        }
+
+        /* Reader container */
+        #reader-container {
+            position: fixed;
+            inset: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loading-screen">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Loading project...</p>
+    </div>
+
+    <!-- Reader Container -->
+    <div id="reader-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/holo-core.js"></script>
+    <script src="js/holo-share.js"></script>
+    <script src="js/holo-reader.js"></script>
+
+    <script>
+        // ═══════════════════════════════════════════════════════════════════════
+        // DEMO PROJECT DATA
+        // ═══════════════════════════════════════════════════════════════════════
+
+        const DEMO_PROJECTS = {
+            'demo': {
+                id: 'demo',
+                title: 'Epic Fantasy Chronicles',
+                creator: {
+                    name: 'Alex Rivera',
+                    avatar: 'https://picsum.photos/seed/avatar-1/128/128'
+                },
+                beats: [
+                    {
+                        id: 'beat-1',
+                        title: 'The Journey Begins',
+                        panels: ['https://picsum.photos/seed/panel-1/1200/800'],
+                        focusCrop: { x: 0.1, y: 0.2, w: 0.5, h: 0.6 }
+                    },
+                    {
+                        id: 'beat-2',
+                        title: 'Into the Forest',
+                        panels: ['https://picsum.photos/seed/panel-2/1200/800'],
+                        focusCrop: { x: 0.3, y: 0.1, w: 0.6, h: 0.7 }
+                    },
+                    {
+                        id: 'beat-3',
+                        title: 'A Mysterious Encounter',
+                        panels: ['https://picsum.photos/seed/panel-3/1200/800'],
+                        focusCrop: { x: 0.2, y: 0.3, w: 0.5, h: 0.5 }
+                    },
+                    {
+                        id: 'beat-4',
+                        title: 'The Hidden Temple',
+                        panels: ['https://picsum.photos/seed/panel-4/1200/800'],
+                        focusCrop: { x: 0.4, y: 0.2, w: 0.4, h: 0.6 }
+                    },
+                    {
+                        id: 'beat-5',
+                        title: 'Ancient Secrets',
+                        panels: ['https://picsum.photos/seed/panel-5/1200/800'],
+                        focusCrop: { x: 0.15, y: 0.25, w: 0.55, h: 0.55 }
+                    },
+                    {
+                        id: 'beat-6',
+                        title: 'The Guardian Awakens',
+                        panels: ['https://picsum.photos/seed/panel-6/1200/800'],
+                        focusCrop: { x: 0.3, y: 0.15, w: 0.5, h: 0.65 }
+                    },
+                    {
+                        id: 'beat-7',
+                        title: 'Battle Preparations',
+                        panels: ['https://picsum.photos/seed/panel-7/1200/800'],
+                        focusCrop: { x: 0.2, y: 0.2, w: 0.6, h: 0.6 }
+                    },
+                    {
+                        id: 'beat-8',
+                        title: 'The Final Stand',
+                        panels: ['https://picsum.photos/seed/panel-8/1200/800'],
+                        focusCrop: { x: 0.25, y: 0.1, w: 0.5, h: 0.7 }
+                    }
+                ]
+            },
+            'demo-1': {
+                id: 'demo-1',
+                title: 'Epic Fantasy Chronicles',
+                creator: {
+                    name: 'Alex Rivera',
+                    avatar: 'https://picsum.photos/seed/avatar-1/128/128'
+                },
+                beats: [
+                    { id: 'b1', title: 'Opening Scene', panels: ['https://picsum.photos/seed/demo1-1/1200/800'] },
+                    { id: 'b2', title: 'Rising Action', panels: ['https://picsum.photos/seed/demo1-2/1200/800'] },
+                    { id: 'b3', title: 'Climax', panels: ['https://picsum.photos/seed/demo1-3/1200/800'] },
+                    { id: 'b4', title: 'Resolution', panels: ['https://picsum.photos/seed/demo1-4/1200/800'] },
+                ]
+            },
+            'demo-2': {
+                id: 'demo-2',
+                title: 'Neon Streets',
+                creator: { name: 'Sam Chen' },
+                beats: [
+                    { id: 'n1', title: 'Night Falls', panels: ['https://picsum.photos/seed/neon-1/1200/800'] },
+                    { id: 'n2', title: 'The Chase', panels: ['https://picsum.photos/seed/neon-2/1200/800'] },
+                    { id: 'n3', title: 'Rooftop Showdown', panels: ['https://picsum.photos/seed/neon-3/1200/800'] },
+                ]
+            }
+        };
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // INITIALIZATION
+        // ═══════════════════════════════════════════════════════════════════════
+
+        (function () {
+            // Get project ID from URL
+            const params = new URLSearchParams(window.location.search);
+            const projectId = params.get('id') || 'demo';
+
+            // Load project data
+            const project = DEMO_PROJECTS[projectId] || DEMO_PROJECTS['demo'];
+
+            // Update page title and meta
+            document.title = `${project.title} | HoloGallery`;
+            HoloShare.updateMetaTags({
+                title: project.title,
+                description: `Read ${project.title} by ${project.creator?.name || 'Unknown'} on HoloGallery`,
+                image: project.beats[0]?.panels[0] || ''
+            });
+
+            // Initialize reader
+            setTimeout(() => {
+                HoloReader.init('#reader-container', project.beats, {
+                    projectId: project.id,
+                    mode: 'director'
+                });
+
+                // Update project title in reader
+                const titleEl = document.getElementById('reader-project-title');
+                if (titleEl) {
+                    titleEl.textContent = project.title;
+                }
+
+                // Hide loading screen
+                document.getElementById('loading-screen').classList.add('hidden');
+            }, 500);
+
+            // Handle reader close
+            window.addEventListener('holo:reader-close', () => {
+                window.location.href = 'index.html';
+            });
+
+            // Handle beat changes for meta updates
+            window.addEventListener('holo:beat-change', (e) => {
+                const { beat, index, total } = e.detail;
+                HoloShare.updateMetaTags({
+                    title: `${project.title} - ${beat.title || `Beat ${index + 1}`}`,
+                    description: `Beat ${index + 1} of ${total} in ${project.title}`,
+                    image: beat.panels[0]
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

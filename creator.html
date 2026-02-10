@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="museum-void">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alex Rivera | HoloGallery</title>
+    <meta name="description"
+        content="Fantasy comic artist specializing in epic sequential art. Available for commissions.">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Alex Rivera | HoloGallery">
+    <meta property="og:description" content="Fantasy comic artist specializing in epic sequential art">
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="HoloGallery">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Holographic Design System -->
+    <link rel="stylesheet" href="css/holo.css">
+
+    <style>
+        /* Profile Header */
+        .profile-header {
+            padding-top: 120px;
+            padding-bottom: 3rem;
+            background:
+                radial-gradient(ellipse 60% 40% at 50% 0%, var(--holo-primary-glow), transparent),
+                var(--holo-bg-deep);
+        }
+
+        .profile-hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1.5rem;
+        }
+
+        .profile-avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--holo-primary);
+            box-shadow:
+                0 0 40px var(--holo-primary-glow),
+                0 0 80px var(--holo-primary-glow);
+            animation: avatar-glow 4s ease-in-out infinite;
+        }
+
+        @keyframes avatar-glow {
+
+            0%,
+            100% {
+                box-shadow:
+                    0 0 40px var(--holo-primary-glow),
+                    0 0 80px var(--holo-primary-glow);
+            }
+
+            50% {
+                box-shadow:
+                    0 0 50px var(--holo-primary-glow),
+                    0 0 100px var(--holo-secondary-glow);
+            }
+        }
+
+        .profile-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .profile-tagline {
+            font-size: 1.125rem;
+            color: var(--holo-text-muted);
+            max-width: 500px;
+        }
+
+        .profile-badges {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--holo-primary);
+        }
+
+        .stat-label {
+            font-size: 0.8125rem;
+            color: var(--holo-text-muted);
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Profile Content */
+        .profile-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* About Section */
+        .about-section {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .about-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .bio-text {
+            color: var(--holo-text-muted);
+            line-height: 1.8;
+        }
+
+        .bio-text p {
+            margin-bottom: 1rem;
+        }
+
+        .info-card {
+            background: var(--holo-surface);
+            border: 1px solid var(--holo-border);
+            border-radius: var(--holo-radius-lg);
+            padding: 1.5rem;
+        }
+
+        .info-card h4 {
+            font-size: 0.875rem;
+            color: var(--holo-text-muted);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .info-card ul {
+            list-style: none;
+        }
+
+        .info-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--holo-border);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+
+        .info-card a {
+            color: var(--holo-primary);
+            text-decoration: none;
+        }
+
+        .info-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Tools/Skills */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            display: inline-flex;
+            padding: 0.375rem 0.75rem;
+            background: var(--holo-bg);
+            border: 1px solid var(--holo-border);
+            border-radius: 999px;
+            font-size: 0.8125rem;
+        }
+
+        /* Projects Grid */
+        .projects-section {
+            margin-bottom: 4rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            position: relative;
+            background: var(--holo-surface);
+            border: 1px solid var(--holo-border);
+            border-radius: var(--holo-radius-lg);
+            overflow: hidden;
+            transition: all var(--holo-duration) var(--holo-ease);
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px var(--holo-primary-glow);
+        }
+
+        .project-card__image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-card__content {
+            padding: 1.25rem;
+        }
+
+        .project-card__title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-card__meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8125rem;
+            color: var(--holo-text-muted);
+        }
+
+        .project-card__tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .project-card__tag {
+            padding: 0.25rem 0.5rem;
+            background: var(--holo-bg);
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+
+        /* Constellation Preview in Profile */
+        .profile-constellation {
+            margin-bottom: 4rem;
+        }
+
+        .constellation-wrapper {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background: var(--holo-bg-deep);
+            border: 1px solid var(--holo-border);
+            border-radius: var(--holo-radius-lg);
+            overflow: hidden;
+        }
+
+        .constellation-wrapper canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+            padding: 3rem;
+            background: var(--holo-bg-elevated);
+            border-radius: var(--holo-radius-lg);
+            margin-bottom: 4rem;
+        }
+
+        .contact-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-desc {
+            color: var(--holo-text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .social-link {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--holo-surface);
+            border: 1px solid var(--holo-border);
+            border-radius: 50%;
+            color: var(--holo-text);
+            text-decoration: none;
+            transition: all var(--holo-duration) var(--holo-ease);
+        }
+
+        .social-link:hover {
+            background: var(--holo-primary);
+            color: #000;
+            border-color: var(--holo-primary);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="holo-nav holo-nav--solid" role="navigation">
+        <div class="holo-nav__inner">
+            <a href="index.html" class="holo-nav__brand">HoloGallery</a>
+
+            <ul class="holo-nav__links">
+                <li><a href="index.html" class="holo-nav__link">Explore</a></li>
+                <li><a href="index.html#features" class="holo-nav__link">Features</a></li>
+                <li><a href="index.html#creators" class="holo-nav__link">Creators</a></li>
+            </ul>
+
+            <div class="holo-flex holo-gap-3">
+                <div class="holo-theme-switcher">
+                    <button class="holo-theme-switcher__btn holo-theme-switcher__btn--void" data-theme="museum-void"
+                        aria-pressed="true" aria-label="Museum Void theme"></button>
+                    <button class="holo-theme-switcher__btn holo-theme-switcher__btn--nebula"
+                        data-theme="blueprint-nebula" aria-pressed="false" aria-label="Blueprint Nebula theme"></button>
+                    <button class="holo-theme-switcher__btn holo-theme-switcher__btn--prism" data-theme="comic-prism"
+                        aria-pressed="false" aria-label="Comic Panel Prism theme"></button>
+                </div>
+
+                <button class="holo-nav__toggle" aria-expanded="false" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Profile Header -->
+        <header class="profile-header">
+            <div class="holo-content">
+                <div class="profile-hero holo-reveal">
+                    <img src="https://picsum.photos/seed/avatar-1/320/320" alt="Alex Rivera" class="profile-avatar">
+
+                    <h1 class="profile-name">Alex Rivera</h1>
+                    <p class="profile-tagline">Fantasy comic artist specializing in epic sequential art and
+                        worldbuilding. Creating vivid worlds one panel at a time.</p>
+
+                    <div class="profile-badges">
+                        <span class="holo-badge holo-badge--available">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                <circle cx="12" cy="12" r="6" />
+                            </svg>
+                            Available for Work
+                        </span>
+                        <span class="holo-badge">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                            </svg>
+                            Featured Creator
+                        </span>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">8.4k</div>
+                            <div class="stat-label">Views</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">1.2k</div>
+                            <div class="stat-label">Followers</div>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button class="holo-btn holo-btn--primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                                <circle cx="8.5" cy="7" r="4" />
+                                <line x1="20" y1="8" x2="20" y2="14" />
+                                <line x1="23" y1="11" x2="17" y2="11" />
+                            </svg>
+                            Follow
+                        </button>
+                        <button class="holo-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                            Contact
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Profile Content -->
+        <div class="profile-content">
+            <!-- About Section -->
+            <section class="about-section holo-reveal">
+                <div class="bio-text">
+                    <h2 class="section-title" style="margin-bottom: 1rem;">About</h2>
+                    <p>
+                        I'm a freelance comic artist and illustrator based in Los Angeles. For the past 8 years,
+                        I've been creating fantasy and sci-fi sequential art for publishers, indie creators, and
+                        personal projects.
+                    </p>
+                    <p>
+                        My work focuses on dynamic storytelling through expressive characters and immersive
+                        environments. I believe every panel should invite readers deeper into the world.
+                    </p>
+                    <p>
+                        Currently working on my graphic novel "Epic Fantasy Chronicles" and available for
+                        cover work, short stories, and worldbuilding commissions.
+                    </p>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Skills & Software</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag">Sequential Art</span>
+                        <span class="skill-tag">Character Design</span>
+                        <span class="skill-tag">Worldbuilding</span>
+                        <span class="skill-tag">Cover Art</span>
+                        <span class="skill-tag">Clip Studio Paint</span>
+                        <span class="skill-tag">Procreate</span>
+                        <span class="skill-tag">Photoshop</span>
+                    </div>
+                </div>
+
+                <aside>
+                    <div class="info-card" style="margin-bottom: 1rem;">
+                        <h4>Location</h4>
+                        <ul>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                                    <circle cx="12" cy="10" r="3" />
+                                </svg>
+                                Los Angeles, CA
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card" style="margin-bottom: 1rem;">
+                        <h4>Links</h4>
+                        <ul>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="2" y1="12" x2="22" y2="12" />
+                                    <path
+                                        d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+                                </svg>
+                                <a href="#">alexrivera.art</a>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                                </svg>
+                                <a href="#">@alexrivera_art</a>
+                            </li>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                                </svg>
+                                <a href="#">@alexrivera.art</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Commission Status</h4>
+                        <ul>
+                            <li style="color: #00ff88;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <circle cx="12" cy="12" r="6" />
+                                </svg>
+                                Open for commissions
+                            </li>
+                        </ul>
+                    </div>
+                </aside>
+            </section>
+
+            <!-- Projects Section -->
+            <section class="projects-section">
+                <div class="section-header">
+                    <h2 class="section-title">Projects</h2>
+                    <button class="holo-btn holo-btn--ghost">View All</button>
+                </div>
+
+                <div class="projects-grid holo-stagger">
+                    <article class="project-card" onclick="window.location='project.html?id=demo'">
+                        <img src="https://picsum.photos/seed/holo-1/600/400" alt="Epic Fantasy Chronicles"
+                            class="project-card__image">
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">Epic Fantasy Chronicles</h3>
+                            <div class="project-card__meta">
+                                <span>12 chapters</span>
+                                <span>2.4k views</span>
+                            </div>
+                            <div class="project-card__tags">
+                                <span class="project-card__tag">Fantasy</span>
+                                <span class="project-card__tag">Adventure</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" onclick="window.location='project.html?id=demo'">
+                        <img src="https://picsum.photos/seed/project-2/600/400" alt="The Lost Kingdom"
+                            class="project-card__image">
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">The Lost Kingdom</h3>
+                            <div class="project-card__meta">
+                                <span>8 chapters</span>
+                                <span>1.8k views</span>
+                            </div>
+                            <div class="project-card__tags">
+                                <span class="project-card__tag">Fantasy</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" onclick="window.location='project.html?id=demo'">
+                        <img src="https://picsum.photos/seed/project-3/600/400" alt="Starbound"
+                            class="project-card__image">
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">Starbound</h3>
+                            <div class="project-card__meta">
+                                <span>5 chapters</span>
+                                <span>980 views</span>
+                            </div>
+                            <div class="project-card__tags">
+                                <span class="project-card__tag">Sci-Fi</span>
+                                <span class="project-card__tag">Space Opera</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" onclick="window.location='project.html?id=demo'">
+                        <img src="https://picsum.photos/seed/project-4/600/400" alt="Character Studies"
+                            class="project-card__image">
+                        <div class="project-card__content">
+                            <h3 class="project-card__title">Character Studies 2024</h3>
+                            <div class="project-card__meta">
+                                <span>15 pieces</span>
+                                <span>2.1k views</span>
+                            </div>
+                            <div class="project-card__tags">
+                                <span class="project-card__tag">Character Art</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Beat Constellation -->
+            <section class="profile-constellation holo-reveal">
+                <h2 class="section-title" style="margin-bottom: 1rem;">Portfolio Constellation</h2>
+                <p class="holo-text-muted" style="margin-bottom: 1.5rem;">Each star represents a beat in Alex's
+                    projects. Click to explore.</p>
+                <div class="constellation-wrapper holo-glow">
+                    <canvas id="profile-constellation"></canvas>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section class="contact-section holo-reveal">
+                <h2 class="contact-title">Let's Work Together</h2>
+                <p class="contact-desc">Interested in a commission or collaboration? Reach out through any of these
+                    channels.</p>
+
+                <div class="social-links">
+                    <a href="mailto:alex@example.com" class="social-link" aria-label="Email">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Twitter/X">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" />
+                            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="ArtStation">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 002.164 1.333h13.457l-2.792-4.838H0zm24-1.618l-7.042-12.2A2.413 2.413 0 0014.863.573H10.26l12.389 21.454 1.351-2.34v-.001c.393-.681.593-1.458.001-2.582zm-13.95-9.19l5.581 9.663-2.792 4.837L2.387 5.033h7.663z" />
+                        </svg>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" style="padding: 2rem; text-align: center; border-top: 1px solid var(--holo-border);">
+        <p style="color: var(--holo-text-muted); font-size: 0.875rem;">
+            &copy; 2026 HoloGallery. Built with ❤️ and Three.js.
+        </p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/holo-core.js"></script>
+    <script src="js/holo-gallery.js"></script>
+
+    <script>
+        // Profile Constellation
+        (function () {
+            const canvas = document.getElementById('profile-constellation');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+
+            // Constellation data - representing the creator's projects
+            const projects = [
+                {
+                    name: 'Epic Fantasy',
+                    beats: [
+                        { x: 0.1, y: 0.3 }, { x: 0.15, y: 0.25 }, { x: 0.2, y: 0.35 },
+                        { x: 0.25, y: 0.28 }, { x: 0.22, y: 0.4 }
+                    ]
+                },
+                {
+                    name: 'Lost Kingdom',
+                    beats: [
+                        { x: 0.4, y: 0.2 }, { x: 0.48, y: 0.25 }, { x: 0.52, y: 0.18 },
+                        { x: 0.45, y: 0.32 }
+                    ]
+                },
+                {
+                    name: 'Starbound',
+                    beats: [
+                        { x: 0.7, y: 0.35 }, { x: 0.78, y: 0.3 }, { x: 0.82, y: 0.4 },
+                        { x: 0.75, y: 0.45 }, { x: 0.85, y: 0.5 }
+                    ]
+                },
+                {
+                    name: 'Characters',
+                    beats: [
+                        { x: 0.3, y: 0.65 }, { x: 0.38, y: 0.7 }, { x: 0.42, y: 0.62 },
+                        { x: 0.35, y: 0.75 }, { x: 0.48, y: 0.68 }
+                    ]
+                },
+                {
+                    name: 'Studies',
+                    beats: [
+                        { x: 0.65, y: 0.7 }, { x: 0.72, y: 0.65 }, { x: 0.68, y: 0.78 }
+                    ]
+                }
+            ];
+
+            let animTime = 0;
+            let hoveredBeat = null;
+
+            function resize() {
+                const rect = canvas.getBoundingClientRect();
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                ctx.scale(dpr, dpr);
+            }
+
+            function draw() {
+                const w = canvas.width / dpr;
+                const h = canvas.height / dpr;
+
+                ctx.clearRect(0, 0, w, h);
+
+                const style = getComputedStyle(document.documentElement);
+                const primary = style.getPropertyValue('--holo-primary').trim() || '#00e5ff';
+                const accent = style.getPropertyValue('--holo-accent').trim() || '#7b2fff';
+
+                // Draw constellation lines
+                ctx.strokeStyle = `${primary}22`;
+                ctx.lineWidth = 1;
+
+                projects.forEach(project => {
+                    ctx.beginPath();
+                    project.beats.forEach((beat, i) => {
+                        const x = beat.x * w;
+                        const y = beat.y * h;
+                        if (i === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    });
+                    ctx.stroke();
+                });
+
+                // Draw stars
+                projects.forEach(project => {
+                    project.beats.forEach((beat, i) => {
+                        const x = beat.x * w;
+                        const y = beat.y * h;
+                        const isHovered = hoveredBeat === beat;
+                        const pulse = Math.sin(animTime * 0.004 + beat.x * 20 + beat.y * 20) * 0.4 + 0.6;
+
+                        // Glow
+                        const glowSize = isHovered ? 25 : 12 * pulse;
+                        const gradient = ctx.createRadialGradient(x, y, 0, x, y, glowSize);
+                        gradient.addColorStop(0, i === 0 ? accent : primary);
+                        gradient.addColorStop(1, 'transparent');
+                        ctx.fillStyle = gradient;
+                        ctx.beginPath();
+                        ctx.arc(x, y, glowSize, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Core
+                        const size = isHovered ? 5 : 3;
+                        ctx.fillStyle = i === 0 ? accent : primary;
+                        ctx.beginPath();
+                        ctx.arc(x, y, size, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                });
+
+                animTime++;
+                requestAnimationFrame(draw);
+            }
+
+            canvas.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const mx = (e.clientX - rect.left) / rect.width;
+                const my = (e.clientY - rect.top) / rect.height;
+
+                hoveredBeat = null;
+                projects.forEach(project => {
+                    project.beats.forEach(beat => {
+                        const dist = Math.hypot(beat.x - mx, beat.y - my);
+                        if (dist < 0.04) {
+                            hoveredBeat = beat;
+                            canvas.style.cursor = 'pointer';
+                        }
+                    });
+                });
+
+                if (!hoveredBeat) canvas.style.cursor = 'default';
+            });
+
+            canvas.addEventListener('click', () => {
+                if (hoveredBeat) {
+                    window.location.href = 'project.html?id=demo';
+                }
+            });
+
+            resize();
+            window.addEventListener('resize', resize);
+            draw();
+        })();
+    </script>
+</body>
+
+</html>

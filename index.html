@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="museum-void">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HoloGallery · Sequential Art Portfolios</title>
+  <meta name="description"
+    content="Revolutionary portfolio platform for sequential artists with holographic visual language, beat-based reading, and shareable moments.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="HoloGallery · Sequential Art Portfolios">
+  <meta property="og:description" content="Revolutionary portfolio platform for sequential artists">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HoloGallery">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HoloGallery">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Holographic Design System -->
+  <link rel="stylesheet" href="css/holo.css">
+
+  <!-- Additional page styles -->
+  <style>
+    /* Hero Section */
+    .hero-content {
+      text-align: center;
+      max-width: 900px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--holo-primary-glow);
+      border: 1px solid var(--holo-primary);
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    /* Beat Constellation Preview */
+    .constellation-preview {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin: 4rem auto 0;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--holo-radius-lg);
+      overflow: hidden;
+      background: var(--holo-bg-deep);
+      border: 1px solid var(--holo-border);
+    }
+
+    .constellation-preview canvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--holo-text-muted);
+      font-size: 0.75rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      20%,
+      50%,
+      80%,
+      100% {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      40% {
+        transform: translateX(-50%) translateY(-10px);
+      }
+
+      60% {
+        transform: translateX(-50%) translateY(-5px);
+      }
+    }
+
+    /* Featured Projects Section */
+    .featured-intro {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    /* Project cards with more detail */
+    .project-card {
+      position: relative;
+      border-radius: var(--holo-radius-lg);
+      overflow: hidden;
+      background: var(--holo-surface);
+      border: 1px solid var(--holo-border);
+      transition: all var(--holo-duration) var(--holo-ease);
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px var(--holo-primary-glow);
+    }
+
+    .project-card__image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-card__content {
+      padding: 1.25rem;
+    }
+
+    .project-card__creator {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-card__avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--holo-primary);
+    }
+
+    .project-card__creator-name {
+      font-size: 0.875rem;
+      color: var(--holo-text-muted);
+    }
+
+    .project-card__title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card__meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.8125rem;
+      color: var(--holo-text-dim);
+    }
+
+    .project-card__tag {
+      display: inline-flex;
+      padding: 0.25rem 0.5rem;
+      background: var(--holo-bg);
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    /* Horizontal scroll section */
+    .horizontal-section {
+      padding: 4rem 0;
+      overflow: hidden;
+    }
+
+    .horizontal-section__header {
+      padding: 0 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+    }
+
+    /* Features Section */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      padding: 2rem;
+      background: var(--holo-surface);
+      border: 1px solid var(--holo-border);
+      border-radius: var(--holo-radius-lg);
+      text-align: center;
+      transition: all var(--holo-duration) var(--holo-ease);
+    }
+
+    .feature-card:hover {
+      border-color: var(--holo-primary);
+      box-shadow: 0 0 30px var(--holo-primary-glow);
+    }
+
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--holo-primary-glow);
+      border-radius: 50%;
+      color: var(--holo-primary);
+    }
+
+    .feature-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-desc {
+      color: var(--holo-text-muted);
+      font-size: 0.9375rem;
+    }
+
+    /* Creator spotlight */
+    .creators-section {
+      background: var(--holo-bg-elevated);
+    }
+
+    .creator-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 2rem;
+      background: var(--holo-surface);
+      border: 1px solid var(--holo-border);
+      border-radius: var(--holo-radius-lg);
+      text-align: center;
+      transition: all var(--holo-duration) var(--holo-ease);
+    }
+
+    .creator-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--holo-primary);
+    }
+
+    .creator-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--holo-primary);
+      box-shadow: 0 0 20px var(--holo-primary-glow);
+    }
+
+    .creator-name {
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    .creator-specialty {
+      color: var(--holo-text-muted);
+      font-size: 0.875rem;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      text-align: center;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 100%, var(--holo-primary-glow), transparent),
+        var(--holo-bg-deep);
+    }
+
+    .cta-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .cta-subtitle {
+      color: var(--holo-text-muted);
+      font-size: 1.125rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 4rem 2rem 2rem;
+      background: var(--holo-bg-deep);
+      border-top: 1px solid var(--holo-border);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+    }
+
+    .footer-brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .footer-desc {
+      color: var(--holo-text-muted);
+      font-size: 0.875rem;
+    }
+
+    .footer-title {
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--holo-text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      display: block;
+      padding: 0.25rem 0;
+      transition: color var(--holo-duration) var(--holo-ease);
+    }
+
+    .footer-links a:hover {
+      color: var(--holo-primary);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--holo-border);
+      color: var(--holo-text-dim);
+      font-size: 0.8125rem;
+    }
+
+    /* Demo Reader Container */
+    #reader-container {
+      display: none;
+    }
+
+    #reader-container.active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- WebGL Background Canvas -->
+  <canvas id="holo-bg" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <nav class="holo-nav" role="navigation" aria-label="Main navigation">
+    <div class="holo-nav__inner">
+      <a href="/" class="holo-nav__brand">HoloGallery</a>
+
+      <ul class="holo-nav__links" id="nav-links">
+        <li><a href="#featured" class="holo-nav__link">Explore</a></li>
+        <li><a href="#features" class="holo-nav__link">Features</a></li>
+        <li><a href="#creators" class="holo-nav__link">Creators</a></li>
+        <li><a href="creator.html" class="holo-nav__link">Demo Profile</a></li>
+      </ul>
+
+      <div class="holo-flex holo-gap-3">
+        <!-- Theme Switcher -->
+        <div class="holo-theme-switcher" role="group" aria-label="Theme selection">
+          <button class="holo-theme-switcher__btn holo-theme-switcher__btn--void" data-theme="museum-void"
+            aria-pressed="true" aria-label="Museum Void theme"></button>
+          <button class="holo-theme-switcher__btn holo-theme-switcher__btn--nebula" data-theme="blueprint-nebula"
+            aria-pressed="false" aria-label="Blueprint Nebula theme"></button>
+          <button class="holo-theme-switcher__btn holo-theme-switcher__btn--prism" data-theme="comic-prism"
+            aria-pressed="false" aria-label="Comic Panel Prism theme"></button>
+        </div>
+
+        <!-- Mobile Toggle -->
+        <button class="holo-nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="holo-panel holo-panel--hero">
+      <div class="hero-content holo-reveal">
+        <div class="hero-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="12,2 15,9 22,9 17,14 19,21 12,17 5,21 7,14 2,9 9,9" />
+          </svg>
+          <span>Beta Launch</span>
+        </div>
+
+        <h1 class="holo-title" data-text="HoloGallery" data-parallax="0.1">
+          HoloGallery
+        </h1>
+
+        <p class="holo-subtitle" data-parallax="0.15">
+          Revolutionary portfolio platform for sequential artists.<br>
+          Beat-based reading. Shareable moments. Holographic design.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#featured" class="holo-btn holo-btn--primary">
+            Explore Projects
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a href="#features" class="holo-btn">Learn More</a>
+        </div>
+
+        <!-- Beat Constellation Preview -->
+        <div class="constellation-preview holo-glow">
+          <canvas id="constellation-canvas" aria-label="Interactive star constellation showing project beats"></canvas>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+        <span>Scroll to explore</span>
+      </div>
+    </section>
+
+    <!-- Featured Projects - GSAP Slider -->
+    <section id="featured" class="holo-panel featured-slider-section">
+      <div class="slider-header">
+        <h2 class="holo-title holo-reveal">Featured Works</h2>
+        <p class="holo-subtitle holo-reveal">Discover stunning sequential art from talented creators</p>
+      </div>
+
+      <div class="featured-slider">
+        <div class="slider-container">
+          <div class="slide active" data-project-id="demo-1">
+            <div class="slide-image-wrapper">
+              <img src="https://picsum.photos/seed/slider-1/1600/900" alt="Epic Fantasy Chronicles" class="slide-image">
+              <div class="slide-overlay"></div>
+              <div class="slide-glow"></div>
+              <div class="slide-scanlines"></div>
+              <div class="slide-vignette"></div>
+              <div class="slide-dof-flash"></div>
+            </div>
+            <div class="slide-content">
+              <span class="slide-category">Fantasy</span>
+              <h3 class="slide-title">Epic Fantasy Chronicles</h3>
+              <p class="slide-desc">An epic journey through mystical realms, following heroes destined to save their
+                world.</p>
+              <div class="slide-meta">
+                <div class="slide-creator">
+                  <img src="https://picsum.photos/seed/avatar-1/64/64" alt="Alex Rivera" class="slide-avatar">
+                  <span>Alex Rivera</span>
+                </div>
+                <div class="slide-stats"><span>12 chapters</span><span>•</span><span>2.4k views</span></div>
+              </div>
+              <a href="project.html?id=demo-1" class="holo-btn holo-btn--primary slide-cta">Read Now →</a>
+            </div>
+          </div>
+
+          <div class="slide" data-project-id="demo-2">
+            <div class="slide-image-wrapper">
+              <img src="https://picsum.photos/seed/slider-2/1600/900" alt="Neon Streets" class="slide-image">
+              <div class="slide-overlay"></div>
+              <div class="slide-glow"></div>
+              <div class="slide-scanlines"></div>
+              <div class="slide-vignette"></div>
+              <div class="slide-dof-flash"></div>
+            </div>
+            <div class="slide-content">
+              <span class="slide-category">Cyberpunk</span>
+              <h3 class="slide-title">Neon Streets</h3>
+              <p class="slide-desc">In the neon-drenched megacity, hackers and rebels fight for freedom in the digital
+                underground.</p>
+              <div class="slide-meta">
+                <div class="slide-creator">
+                  <img src="https://picsum.photos/seed/avatar-2/64/64" alt="Sam Chen" class="slide-avatar">
+                  <span>Sam Chen</span>
+                </div>
+                <div class="slide-stats"><span>8 chapters</span><span>•</span><span>1.8k views</span></div>
+              </div>
+              <a href="project.html?id=demo-2" class="holo-btn holo-btn--primary slide-cta">Read Now →</a>
+            </div>
+          </div>
+
+          <div class="slide" data-project-id="demo-3">
+            <div class="slide-image-wrapper">
+              <img src="https://picsum.photos/seed/slider-3/1600/900" alt="Vertical Odyssey" class="slide-image">
+              <div class="slide-overlay"></div>
+              <div class="slide-glow"></div>
+              <div class="slide-scanlines"></div>
+              <div class="slide-vignette"></div>
+              <div class="slide-dof-flash"></div>
+            </div>
+            <div class="slide-content">
+              <span class="slide-category">Webtoon</span>
+              <h3 class="slide-title">Vertical Odyssey</h3>
+              <p class="slide-desc">A touching story of self-discovery, told in the flowing vertical format of modern
+                webtoons.</p>
+              <div class="slide-meta">
+                <div class="slide-creator">
+                  <img src="https://picsum.photos/seed/avatar-3/64/64" alt="Jordan Blake" class="slide-avatar">
+                  <span>Jordan Blake</span>
+                </div>
+                <div class="slide-stats"><span>20 chapters</span><span>•</span><span>5.1k views</span></div>
+              </div>
+              <a href="project.html?id=demo" class="holo-btn holo-btn--primary slide-cta">Read Now →</a>
+            </div>
+          </div>
+
+          <div class="slide" data-project-id="demo-4">
+            <div class="slide-image-wrapper">
+              <img src="https://picsum.photos/seed/slider-4/1600/900" alt="Ink & Shadow" class="slide-image">
+              <div class="slide-overlay"></div>
+              <div class="slide-glow"></div>
+              <div class="slide-scanlines"></div>
+              <div class="slide-vignette"></div>
+              <div class="slide-dof-flash"></div>
+            </div>
+            <div class="slide-content">
+              <span class="slide-category">Noir</span>
+              <h3 class="slide-title">Ink & Shadow</h3>
+              <p class="slide-desc">A hard-boiled detective thriller rendered in stark black and white, where shadows
+                hold deadly secrets.</p>
+              <div class="slide-meta">
+                <div class="slide-creator">
+                  <img src="https://picsum.photos/seed/avatar-4/64/64" alt="Taylor Nguyen" class="slide-avatar">
+                  <span>Taylor Nguyen</span>
+                </div>
+                <div class="slide-stats"><span>15 chapters</span><span>•</span><span>3.2k views</span></div>
+              </div>
+              <a href="project.html?id=demo" class="holo-btn holo-btn--primary slide-cta">Read Now →</a>
+            </div>
+          </div>
+
+          <div class="slide" data-project-id="demo-5">
+            <div class="slide-image-wrapper">
+              <img src="https://picsum.photos/seed/slider-5/1600/900" alt="Cosmic Tales" class="slide-image">
+              <div class="slide-overlay"></div>
+              <div class="slide-glow"></div>
+              <div class="slide-scanlines"></div>
+              <div class="slide-vignette"></div>
+              <div class="slide-dof-flash"></div>
+            </div>
+            <div class="slide-content">
+              <span class="slide-category">Sci-Fi</span>
+              <h3 class="slide-title">Cosmic Tales</h3>
+              <p class="slide-desc">Exploring the vast reaches of space, where humanity's future hangs in the balance
+                among the stars.</p>
+              <div class="slide-meta">
+                <div class="slide-creator">
+                  <img src="https://picsum.photos/seed/avatar-5/64/64" alt="Morgan Lee" class="slide-avatar">
+                  <span>Morgan Lee</span>
+                </div>
+                <div class="slide-stats"><span>6 chapters</span><span>•</span><span>1.2k views</span></div>
+              </div>
+              <a href="project.html?id=demo" class="holo-btn holo-btn--primary slide-cta">Read Now →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cinematic Letterbox Bars -->
+        <div class="cinema-bar cinema-bar--top"></div>
+        <div class="cinema-bar cinema-bar--bottom"></div>
+
+        <button class="slider-nav slider-nav--prev" aria-label="Previous slide">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button class="slider-nav slider-nav--next" aria-label="Next slide">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <div class="slider-dots">
+          <button class="slider-dot active" data-index="0" aria-label="Slide 1"></button>
+          <button class="slider-dot" data-index="1" aria-label="Slide 2"></button>
+          <button class="slider-dot" data-index="2" aria-label="Slide 3"></button>
+          <button class="slider-dot" data-index="3" aria-label="Slide 4"></button>
+          <button class="slider-dot" data-index="4" aria-label="Slide 5"></button>
+        </div>
+
+        <div class="slider-progress">
+          <div class="slider-progress__bar"></div>
+        </div>
+      </div>
+
+      <div class="holo-decoration holo-decoration--left"></div>
+      <div class="holo-decoration holo-decoration--right"></div>
+    </section>
+
+
+    <!-- Horizontal Scroll Gallery -->
+    <section class="horizontal-section">
+      <div class="horizontal-section__header">
+        <h2 class="section-title holo-reveal">Trending This Week</h2>
+        <a href="#" class="holo-btn holo-btn--ghost">See All</a>
+      </div>
+
+      <div class="carousel-wrapper">
+        <div class="holo-carousel" role="region" aria-label="Trending projects carousel">
+          <article class="holo-carousel__item project-card" data-project-id="trend-1">
+            <img src="https://picsum.photos/seed/trend-1/400/300" alt="Project 1" class="project-card__image">
+            <div class="project-card__content">
+              <h3 class="project-card__title">Midnight Sun</h3>
+              <div class="project-card__meta">
+                <span class="project-card__tag">Romance</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="holo-carousel__item project-card" data-project-id="trend-2">
+            <img src="https://picsum.photos/seed/trend-2/400/300" alt="Project 2" class="project-card__image">
+            <div class="project-card__content">
+              <h3 class="project-card__title">Robot Heart</h3>
+              <div class="project-card__meta">
+                <span class="project-card__tag">Mecha</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="holo-carousel__item project-card" data-project-id="trend-3">
+            <img src="https://picsum.photos/seed/trend-3/400/300" alt="Project 3" class="project-card__image">
+            <div class="project-card__content">
+              <h3 class="project-card__title">Whispers</h3>
+              <div class="project-card__meta">
+                <span class="project-card__tag">Horror</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="holo-carousel__item project-card" data-project-id="trend-4">
+            <img src="https://picsum.photos/seed/trend-4/400/300" alt="Project 4" class="project-card__image">
+            <div class="project-card__content">
+              <h3 class="project-card__title">Golden Age</h3>
+              <div class="project-card__meta">
+                <span class="project-card__tag">Historical</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="holo-carousel__item project-card" data-project-id="trend-5">
+            <img src="https://picsum.photos/seed/trend-5/400/300" alt="Project 5" class="project-card__image">
+            <div class="project-card__content">
+              <h3 class="project-card__title">Pixel Dreams</h3>
+              <div class="project-card__meta">
+                <span class="project-card__tag">Slice of Life</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="holo-panel holo-panel--elevated">
+      <div class="holo-content">
+        <div class="holo-text-center holo-mb-8 holo-reveal">
+          <h2 class="holo-title" style="font-size: clamp(1.75rem, 4vw, 2.5rem);">Why HoloGallery?</h2>
+          <p class="holo-subtitle" style="font-size: 1.125rem;">Built for sequential artists, designed for engagement
+          </p>
+        </div>
+
+        <div class="features-grid holo-stagger">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12,2 2,7 12,12 22,7" />
+                <polyline points="2,17 12,22 22,17" />
+                <polyline points="2,12 12,17 22,12" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Beat-Based Reading</h3>
+            <p class="feature-desc">Guide readers through your story beat by beat. Control pacing, focus, and reveal
+              timing like a director.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Shareable Moments</h3>
+            <p class="feature-desc">Every beat has a unique URL. Share your best panels directly. Auto-generated social
+              previews boost engagement.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 19h20L12 2z" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Holographic Design</h3>
+            <p class="feature-desc">Your art deserves a stage. WebGL effects, smooth animations, and 3 stunning themes
+              to choose from.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v4" />
+                <path d="M12 18v4" />
+                <path d="M4.93 4.93l2.83 2.83" />
+                <path d="M16.24 16.24l2.83 2.83" />
+                <path d="M2 12h4" />
+                <path d="M18 12h4" />
+                <path d="M4.93 19.07l2.83-2.83" />
+                <path d="M16.24 7.76l2.83-2.83" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Constellation Navigator</h3>
+            <p class="feature-desc">A unique star map of your project. Click any star to jump to that beat. Track
+              reading progress visually.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Mobile First</h3>
+            <p class="feature-desc">Designed for touch. Swipe between beats, pinch to zoom, seamless on any device.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Resume Reading</h3>
+            <p class="feature-desc">Readers pick up where they left off. Track visited beats. No lost progress.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creators Section -->
+    <section id="creators" class="holo-panel creators-section">
+      <div class="holo-content">
+        <div class="holo-text-center holo-mb-8 holo-reveal">
+          <h2 class="holo-title" style="font-size: clamp(1.75rem, 4vw, 2.5rem);">Featured Creators</h2>
+          <p class="holo-subtitle" style="font-size: 1.125rem;">Join talented artists from around the world</p>
+        </div>
+
+        <div class="holo-grid holo-stagger" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+          <a href="creator.html" class="creator-card">
+            <img src="https://picsum.photos/seed/creator-1/160/160" alt="Alex Rivera" class="creator-avatar">
+            <h3 class="creator-name">Alex Rivera</h3>
+            <p class="creator-specialty">Fantasy Comics</p>
+            <span class="holo-badge holo-badge--available">Available for work</span>
+          </a>
+
+          <div class="creator-card">
+            <img src="https://picsum.photos/seed/creator-2/160/160" alt="Sam Chen" class="creator-avatar">
+            <h3 class="creator-name">Sam Chen</h3>
+            <p class="creator-specialty">Webtoons</p>
+          </div>
+
+          <div class="creator-card">
+            <img src="https://picsum.photos/seed/creator-3/160/160" alt="Jordan Blake" class="creator-avatar">
+            <h3 class="creator-name">Jordan Blake</h3>
+            <p class="creator-specialty">Storyboards</p>
+          </div>
+
+          <div class="creator-card">
+            <img src="https://picsum.photos/seed/creator-4/160/160" alt="Taylor Nguyen" class="creator-avatar">
+            <h3 class="creator-name">Taylor Nguyen</h3>
+            <p class="creator-specialty">Manga Style</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="holo-panel cta-section">
+      <div class="holo-content holo-reveal">
+        <h2 class="cta-title">Ready to showcase your art?</h2>
+        <p class="cta-subtitle">Join HoloGallery and give your sequential art the holographic stage it deserves.</p>
+        <div class="hero-cta">
+          <a href="#" class="holo-btn holo-btn--primary">Create Account</a>
+          <a href="project.html?id=demo" class="holo-btn">Try Demo Reader</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">HoloGallery</div>
+        <p class="footer-desc">Revolutionary portfolio platform for sequential artists.</p>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Platform</h4>
+        <ul class="footer-links">
+          <li><a href="#">Explore</a></li>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Creators</h4>
+        <ul class="footer-links">
+          <li><a href="#">Sign Up</a></li>
+          <li><a href="#">Creator Guide</a></li>
+          <li><a href="#">Best Practices</a></li>
+          <li><a href="#">Community</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Legal</h4>
+        <ul class="footer-links">
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">DMCA</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> HoloGallery. Built with ❤️ and Three.js.</p>
+    </div>
+  </footer>
+
+  <!-- Demo Reader Container -->
+  <div id="reader-container"></div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/three@0.161.0/build/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- HoloGallery Modules -->
+  <script src="js/holo-core.js"></script>
+  <script src="js/holo-gallery.js"></script>
+  <script src="js/holo-share.js"></script>
+  <script src="js/holo-slider.js"></script>
+  <script src="js/holo-reader.js"></script>
+
+  <script>
+    // ═══════════════════════════════════════════════════════════════════════
+    // WEBGL BACKGROUND
+    // ═══════════════════════════════════════════════════════════════════════
+
+    (function () {
+      const canvas = document.getElementById('holo-bg');
+      if (!canvas) return;
+
+      // Check if THREE.js is loaded
+      if (typeof THREE === 'undefined') {
+        console.warn('[Main] THREE.js not loaded, skipping WebGL background');
+        return;
+      }
+
+      const state = HoloCore.getState();
+      if (!state.webglSupported || state.reducedMotion) {
+        console.log('[Main] Skipping WebGL background');
+        return;
+      }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true
+      });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+
+      // Lighting
+      const ambient = new THREE.AmbientLight(0xffffff, 0.4);
+      scene.add(ambient);
+
+      const keyLight = new THREE.PointLight(0x00e5ff, 1.5);
+      keyLight.position.set(5, 5, 5);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.PointLight(0xff00ff, 0.8);
+      rimLight.position.set(-5, 3, -5);
+      scene.add(rimLight);
+
+      // Starfield
+      const starGeometry = new THREE.BufferGeometry();
+      const starCount = 1500;
+      const positions = new Float32Array(starCount * 3);
+
+      for (let i = 0; i < starCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 100;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 100;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 100;
+      }
+
+      starGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const starMaterial = new THREE.PointsMaterial({
+        size: 0.08,
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.8
+      });
+      const stars = new THREE.Points(starGeometry, starMaterial);
+      scene.add(stars);
+
+      // Central holographic shape
+      const geometry = new THREE.TorusKnotGeometry(1.2, 0.4, 200, 32);
+      const material = new THREE.MeshStandardMaterial({
+        color: 0x00e5ff,
+        metalness: 0.7,
+        roughness: 0.1,
+        emissive: 0x001a1a,
+        transparent: true,
+        opacity: 0.85
+      });
+
+      const mesh = new THREE.Mesh(geometry, material);
+      scene.add(mesh);
+
+      camera.position.z = 6;
+
+      // Animation
+      function animate(time) {
+        const t = time * 0.001;
+
+        mesh.rotation.x = t * 0.3;
+        mesh.rotation.y = t * 0.2;
+
+        stars.rotation.y = t * 0.02;
+        stars.rotation.x = t * 0.01;
+
+        // Color cycling based on theme
+        const theme = document.documentElement.getAttribute('data-theme');
+        if (theme === 'blueprint-nebula') {
+          material.color.setHex(0x4da6ff);
+          keyLight.color.setHex(0x4da6ff);
+        } else if (theme === 'comic-prism') {
+          material.color.setHex(0xff3399);
+          keyLight.color.setHex(0xff3399);
+        } else {
+          material.color.setHex(0x00e5ff);
+          keyLight.color.setHex(0x00e5ff);
+        }
+
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+
+      // Scroll parallax
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        const vh = window.innerHeight;
+        const t = scrollY / vh;
+
+        camera.position.y = -t * 2;
+        camera.position.z = 6 + Math.sin(t) * 0.5;
+        mesh.position.y = -t * 1.5;
+      }, { passive: true });
+
+      // Resize handler
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // Theme change handler
+      window.addEventListener('holo:theme-change', () => {
+        // Colors will update in animation loop
+      });
+    })();
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // BEAT CONSTELLATION MINI-MAP
+    // ═══════════════════════════════════════════════════════════════════════
+
+    (function () {
+      const canvas = document.getElementById('constellation-canvas');
+      if (!canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+
+      // Sample constellation data
+      const constellations = [
+        {
+          name: 'Project Alpha',
+          stars: [
+            { x: 0.15, y: 0.3, visited: true },
+            { x: 0.22, y: 0.25, visited: true },
+            { x: 0.3, y: 0.35, visited: false },
+            { x: 0.25, y: 0.45, visited: false },
+          ]
+        },
+        {
+          name: 'Project Beta',
+          stars: [
+            { x: 0.55, y: 0.2, visited: false },
+            { x: 0.65, y: 0.3, visited: false },
+            { x: 0.7, y: 0.25, visited: false },
+            { x: 0.75, y: 0.35, visited: false },
+            { x: 0.6, y: 0.4, visited: false },
+          ]
+        },
+        {
+          name: 'Project Gamma',
+          stars: [
+            { x: 0.4, y: 0.65, visited: false },
+            { x: 0.5, y: 0.7, visited: false },
+            { x: 0.55, y: 0.6, visited: false },
+            { x: 0.45, y: 0.75, visited: false },
+          ]
+        }
+      ];
+
+      let hoveredStar = null;
+      let animationTime = 0;
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+      }
+
+      function draw() {
+        const w = canvas.width / dpr;
+        const h = canvas.height / dpr;
+
+        // Clear
+        ctx.clearRect(0, 0, w, h);
+
+        // Get theme colors
+        const style = getComputedStyle(document.documentElement);
+        const primaryColor = style.getPropertyValue('--holo-primary').trim() || '#00e5ff';
+        const accentColor = style.getPropertyValue('--holo-accent').trim() || '#7b2fff';
+
+        // Draw constellation lines
+        ctx.strokeStyle = `${primaryColor}33`;
+        ctx.lineWidth = 1;
+
+        constellations.forEach(constellation => {
+          ctx.beginPath();
+          constellation.stars.forEach((star, i) => {
+            const x = star.x * w;
+            const y = star.y * h;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+        });
+
+        // Draw stars
+        constellations.forEach(constellation => {
+          constellation.stars.forEach(star => {
+            const x = star.x * w;
+            const y = star.y * h;
+            const isHovered = hoveredStar === star;
+
+            // Glow
+            const glowSize = isHovered ? 20 : 10;
+            const gradient = ctx.createRadialGradient(x, y, 0, x, y, glowSize);
+            gradient.addColorStop(0, star.visited ? accentColor : primaryColor);
+            gradient.addColorStop(1, 'transparent');
+
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(x, y, glowSize, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Core
+            const size = isHovered ? 6 : 4;
+            const pulse = Math.sin(animationTime * 0.003 + star.x * 10) * 0.5 + 0.5;
+
+            ctx.fillStyle = star.visited ? accentColor : primaryColor;
+            ctx.beginPath();
+            ctx.arc(x, y, size + pulse, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        });
+
+        animationTime++;
+        requestAnimationFrame(draw);
+      }
+
+      // Mouse interaction
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = (e.clientX - rect.left) / rect.width;
+        const my = (e.clientY - rect.top) / rect.height;
+
+        hoveredStar = null;
+        constellations.forEach(constellation => {
+          constellation.stars.forEach(star => {
+            const dist = Math.hypot(star.x - mx, star.y - my);
+            if (dist < 0.05) {
+              hoveredStar = star;
+              canvas.style.cursor = 'pointer';
+            }
+          });
+        });
+
+        if (!hoveredStar) {
+          canvas.style.cursor = 'default';
+        }
+      });
+
+      canvas.addEventListener('click', () => {
+        if (hoveredStar) {
+          // Open demo reader
+          window.location.href = 'project.html?id=demo';
+        }
+      });
+
+      resize();
+      window.addEventListener('resize', resize);
+      draw();
+    })();
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // PROJECT CLICK HANDLER
+    // ═══════════════════════════════════════════════════════════════════════
+
+    window.addEventListener('holo:open-project', (e) => {
+      const { projectId } = e.detail;
+      window.location.href = `project.html?id=${projectId}`;
+    });
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // YEAR UPDATE
+    // ═══════════════════════════════════════════════════════════════════════
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
